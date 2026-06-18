@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1f2937" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css" />
+  <title>HGV Daily Check & Driver Diary</title>
+</head>
+<body>
+  <header>
+    <h1>HGV Daily Check</h1>
+    <p>Walkaround checks, defects and driver diary</p>
+  </header>
+
+  <nav>
+    <button data-page="check" class="active">Daily Check</button>
+    <button data-page="diary">Diary</button>
+    <button data-page="vehicles">Vehicles</button>
+    <button data-page="reports">Reports</button>
+  </nav>
+
+  <main>
+    <section id="check" class="page active">
+      <h2>Daily Walkaround Check</h2>
+      <form id="checkForm">
+        <label>Date <input type="date" name="date" required></label>
+        <label>Driver name <input name="driver" placeholder="Driver name" required></label>
+        <label>Vehicle reg <input name="vehicle" placeholder="AB12 CDE" required></label>
+        <label>Mileage <input name="mileage" inputmode="numeric" placeholder="Mileage"></label>
+        <div id="checklist"></div>
+        <label>Defect notes <textarea name="notes" placeholder="Describe defects or write nil defects"></textarea></label>
+        <button class="primary" type="submit">Save Daily Check</button>
+      </form>
+    </section>
+
+    <section id="diary" class="page">
+      <h2>Driver Diary</h2>
+      <form id="diaryForm">
+        <label>Date <input type="date" name="date" required></label>
+        <label>Start time <input type="time" name="start" required></label>
+        <label>Finish time <input type="time" name="finish" required></label>
+        <label>Vehicle reg <input name="vehicle" placeholder="AB12 CDE"></label>
+        <label>Trailer number <input name="trailer" placeholder="Trailer number"></label>
+        <label>Job / site / customer <input name="job" placeholder="Site, customer or job"></label>
+        <label>Loads delivered <input name="loads" inputmode="numeric" placeholder="0"></label>
+        <label>Waiting time <input name="waiting" placeholder="e.g. 1h 30m"></label>
+        <label>Breaks <input name="breaks" placeholder="e.g. 45m"></label>
+        <label>Notes <textarea name="notes" placeholder="What happened today?"></textarea></label>
+        <button class="primary" type="submit">Save Diary Entry</button>
+      </form>
+    </section>
+
+    <section id="vehicles" class="page">
+      <h2>Vehicles</h2>
+      <form id="vehicleForm">
+        <label>Registration <input name="reg" placeholder="AB12 CDE" required></label>
+        <label>Make/model <input name="model" placeholder="Volvo FMX, DAF, MAN..."></label>
+        <label>Height <input name="height" placeholder="e.g. 12 ft 6 / 3.8 m"></label>
+        <button class="primary" type="submit">Add Vehicle</button>
+      </form>
+      <div id="vehicleList" class="cards"></div>
+    </section>
+
+    <section id="reports" class="page">
+      <h2>Saved Reports</h2>
+      <div class="tools">
+        <button id="exportBtn">Export Backup JSON</button>
+        <button id="clearBtn" class="danger">Clear Test Data</button>
+      </div>
+      <h3>Daily Checks</h3>
+      <div id="checksList" class="cards"></div>
+      <h3>Diary Entries</h3>
+      <div id="diaryList" class="cards"></div>
+    </section>
+  </main>
+
+  <footer>Prototype: saves data locally on this device only.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
